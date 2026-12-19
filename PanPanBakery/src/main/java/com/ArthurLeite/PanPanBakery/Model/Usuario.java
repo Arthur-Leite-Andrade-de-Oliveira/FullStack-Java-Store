@@ -38,9 +38,6 @@ public class Usuario {
 	
 	private LocalDate dataConta = LocalDate.now();
 	
-	
-
-	
 
 	public Usuario() {
 		super();
