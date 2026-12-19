@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro | PanPan Bakery</title>
+
+  <!-- Tailwind CSS via CDN (sem precisar de build Node no projeto) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS complementar (fonte Poppins, seta lateral e transições) -->
+  <link rel="stylesheet" th:href="@{/css/cadastro.css}" href="../static/css/cadastro.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+
+  <main class="w-full max-w-[780px] bg-white shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 rounded-sm">
+
+    <!-- Coluna da Esquerda: Foto da vitrine da padaria -->
+    <section class="relative md:col-span-5 h-56 md:h-auto bg-stone-900">
+      <img
+        th:src="@{/images/vitrine-doces.jpg}"
+        src="../static/images/vitrine-doces.jpg"
+        alt="Vitrine com doces e donuts artesanais da PanPan Bakery"
+        class="w-full h-full object-cover object-center"
+      >
+      <!-- Leve gradiente para dar contraste e acabamento à imagem -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 pointer-events-none"></div>
+    </section>
+
+    <!-- Coluna da Direita: Formulário de Cadastro -->
+    <section class="form-panel md:col-span-7 bg-white px-8 py-10 sm:px-14 sm:py-12 flex flex-col justify-center">
+
+      <!-- Cabeçalho -->
+      <header class="text-center mb-9">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-stone-400 font-medium mb-1">PanPan Bakery</p>
+        <h1 class="text-[1.65rem] sm:text-[1.8rem] leading-tight">
+          <span class="font-bold text-[#2c2c2c]">Cadastre-se</span>
+          <span class="font-light text-[#ff4b4b]"> em segundos</span>
+        </h1>
+      </header>
+
+      <!-- Formulário ligado ao UsuarioController (@PostMapping("/cliente")) -->
+      <form
+        th:action="@{/cliente}"
+        th:object="${cadastroUsuarioDTO}"
+        method="post"
+        class="space-y-6"
+      >
+
+        <!-- Campo: Nome -->
+        <div>
+          <label for="nome" class="sr-only">Nome</label>
+          <div class="input-group" th:classappend="${#fields.hasErrors('nome')} ? 'has-error' : ''">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.25c-4.14 0-7.5 2.13-7.5 4.75a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1c0-2.62-3.36-4.75-7.5-4.75Z"/>
+            </svg>
+            <input
+              id="nome"
+              type="text"
+              th:field="*{nome}"
+              placeholder="Qual é o seu nome?"
+              autocomplete="name"
+              required
+              class="input-field"
+            >
+          </div>
+          <p
+            th:if="${#fields.hasErrors('nome')}"
+            th:errors="*{nome}"
+            class="mt-1.5 text-xs text-[#ff4b4b]"
+          >
+            Informe seu nome.
+          </p>
+        </div>
+
+        <!-- Campo: E-mail -->
+        <div>
+          <label for="email" class="sr-only">E-mail</label>
+          <div class="input-group" th:classappend="${#fields.hasErrors('email')} ? 'has-error' : ''">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Zm2.31-.25L12 11.42l6.69-4.92H5.31Z"/>
+            </svg>
+            <input
+              id="email"
+              type="email"
+              th:field="*{email}"
+              placeholder="Qual é o seu e-mail?"
+              autocomplete="email"
+              required
+              class="input-field"
+            >
+          </div>
+          <p
+            th:if="${#fields.hasErrors('email')}"
+            th:errors="*{email}"
+            class="mt-1.5 text-xs text-[#ff4b4b]"
+          >
+            Informe um e-mail válido.
+          </p>
+        </div>
+
+        <!-- Campo: Senha -->
+        <div>
+          <label for="senha" class="sr-only">Senha</label>
+          <div class="input-group" th:classappend="${#fields.hasErrors('senha')} ? 'has-error' : ''">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Zm3 4.5a1.5 1.5 0 0 1 .75 2.8v1.2a.75.75 0 0 1-1.5 0v-1.2A1.5 1.5 0 0 1 12 14.5Z"/>
+            </svg>
+            <input
+              id="senha"
+              type="password"
+              th:field="*{senha}"
+              placeholder="Crie sua senha"
+              autocomplete="new-password"
+              required
+              class="input-field"
+            >
+          </div>
+          <p
+            th:if="${#fields.hasErrors('senha')}"
+            th:errors="*{senha}"
+            class="mt-1.5 text-xs text-[#ff4b4b]"
+          >
+            Crie uma senha.
+          </p>
+        </div>
+
+        <!-- Botão de Envio -->
+        <div class="pt-3">
+          <button
+            type="submit"
+            class="btn-submit w-full rounded-full py-3.5 text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] cursor-pointer"
+          >
+            Quero me cadastrar!
+          </button>
+        </div>
+      </form>
+
+      <!-- Divisor e ícones sociais (visuais, seguindo o layout de referência) -->
+      <div class="mt-6 text-center">
+        <p class="text-xs text-stone-400 font-light mb-5">
+          ...ou se preferir, cadastre-se com
+        </p>
+
+        <div class="flex items-center justify-center">
+          <button type="button" title="Cadastro com Facebook (em breve)" aria-label="Facebook" class="social-btn bg-[#3f63a8]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/>
+            </svg>
+          </button>
+
+          <button type="button" title="Cadastro com Google (em breve)" aria-label="Google" class="social-btn bg-[#db4f43]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48Z"/>
+            </svg>
+          </button>
+
+          <button type="button" title="Cadastro com Twitter (em breve)" aria-label="Twitter" class="social-btn bg-[#39c5ec]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23Z"/>
+            </svg>
+          </button>
+
+          <button type="button" title="Cadastro com Instagram (em breve)" aria-label="Instagram" class="social-btn bg-[#ff3f81]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0 3.675a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324Zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.846-10.405a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="mt-6 text-xs text-stone-400">
+          Já tem uma conta?
+          <a th:href="@{/login}" href="/login" class="font-medium text-[#ff4b4b] hover:underline">Entrar</a>
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --pan-coral: #ff4b4b;
+  --pan-coral-hover: #e63e3e;
+  --pan-text: #2c2c2c;
+  --pan-muted: #9ca3af;
+  --pan-border: #d8d8d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--pan-text);
+  background: linear-gradient(135deg, #f8f4ef 0%, #efe9e2 100%);
+}
+
+/* Seta triangular branca apontando para a foto */
+.form-panel {
+  position: relative;
+}
+
+/* Mobile: seta apontando para cima (foto no topo) */
+.form-panel::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 14px solid #ffffff;
+  z-index: 10;
+}
+
+/* Desktop: seta apontando para a esquerda (foto na lateral) */
+@media (min-width: 768px) {
+  .form-panel::before {
+    top: 50%;
+    left: -14px;
+    transform: translateY(-50%);
+    border-top: 16px solid transparent;
+    border-bottom: 16px solid transparent;
+    border-right: 16px solid #ffffff;
+    border-left: none;
+  }
+}
+
+/* Campos com linha inferior limpa no estilo do layout de referência */
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border-bottom: 1px solid var(--pan-border);
+  padding-bottom: 0.625rem;
+  transition: border-color 0.2s ease;
+}
+
+.input-group:focus-within {
+  border-bottom-color: var(--pan-coral);
+}
+
+.input-group:focus-within .input-icon {
+  color: var(--pan-coral);
+}
+
+.input-group.has-error {
+  border-bottom-color: var(--pan-coral);
+}
+
+.input-icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: #a8a29e;
+  transition: color 0.2s ease;
+}
+
+.input-field {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--pan-text);
+  padding: 0.25rem 0;
+}
+
+.input-field::placeholder {
+  color: #b5b5b5;
+  font-weight: 300;
+}
+
+/* Botão principal em formato pill */
+.btn-submit {
+  background-color: var(--pan-coral);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 18px rgba(255, 75, 75, 0.28);
+}
+
+.btn-submit:hover {
+  background-color: var(--pan-coral-hover);
+  box-shadow: 0 8px 22px rgba(255, 75, 75, 0.36);
+  transform: translateY(-1px);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* Botões sociais quadrados lado a lado */
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: #ffffff;
+  transition: filter 0.18s ease, transform 0.15s ease;
+}
+
+.social-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
